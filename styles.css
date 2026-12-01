@@ -75,9 +75,25 @@ a { color: inherit; }
   letter-spacing: .06em;
   color: var(--muted);
 }
-.hud::before {
-  content: ""; position: absolute; inset: 0 0 -2.5rem; z-index: -1; pointer-events: none;
+.hud::before, .hud::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: -1; pointer-events: none;
+}
+.hud::after {
+  bottom: -2.5rem;
   background: linear-gradient(180deg, rgba(3, 3, 4, .92) 0%, rgba(3, 3, 4, .7) 55%, rgba(3, 3, 4, 0) 100%);
+}
+/* Text scrolls under the header. Over the text column, what passes behind
+   the header is also blurred and darkened, so it fades out instead of
+   colliding with the mark and the numbers. The mask keeps this off the disk
+   on the right (where a blur would smear it) and lets it end softly below. */
+.hud::before {
+  bottom: -3.5rem;
+  background: rgba(3, 3, 4, .85);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%), linear-gradient(90deg, #000 calc(var(--pad) + 41rem), transparent calc(var(--pad) + 49rem));
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(180deg, #000 60%, transparent 100%), linear-gradient(90deg, #000 calc(var(--pad) + 41rem), transparent calc(var(--pad) + 49rem));
+  mask-composite: intersect;
 }
 .mark {
   font: 400 1.35rem/1 var(--serif);
@@ -124,14 +140,17 @@ main, .legal { position: relative; z-index: 1; }
   padding-bottom: clamp(3rem, 9vh, 6rem);
 }
 
-.eyebrow, .label, .cue {
+/* The small mono lines are set like the numbers in the header: they are
+   readings, so they use the same case and spacing. */
+.label, .cue {
   font: 400 .75rem/1.4 var(--mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  letter-spacing: .06em;
   color: var(--muted);
 }
-.label span:first-child { color: var(--accent); margin-right: .6em; text-transform: none; }
-.label sub { font-size: .75em; text-transform: none; }
+/* The distance and the name wrap as two whole pieces on narrow phones. */
+.label { display: flex; flex-wrap: wrap; gap: .3em 1.1em; }
+.label span:first-child { color: var(--accent); }
+.label sub { font-size: .75em; }
 
 .display {
   font: 400 clamp(3.4rem, 11vw, 10rem)/.92 var(--serif);
@@ -166,7 +185,7 @@ main, .legal { position: relative; z-index: 1; }
 .orbit .n { font: .75rem/1.9 var(--mono); color: var(--accent); grid-row: span 2; }
 .orbit .name { font: 400 1.5rem/1.2 var(--serif); }
 .orbit .what { color: var(--muted); font-size: .95rem; }
-.orbit a { grid-column: 2; font: .75rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.orbit a { grid-column: 2; font: .75rem var(--mono); letter-spacing: .06em; color: var(--accent); }
 .orbit .pending .name { color: var(--muted); }
 
 .horizon {
@@ -176,20 +195,46 @@ main, .legal { position: relative; z-index: 1; }
 }
 .horizon .title { max-width: 16ch; }
 .mail {
+  position: relative;
   display: inline-block;
   font: 400 clamp(1.3rem, 3.6vw, 2.4rem)/1.2 var(--serif);
   color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 184, 119, .4);
   padding-bottom: .15em;
   word-break: break-word;
-  transition: border-color .2s;
 }
-.mail:hover { border-color: var(--accent); }
+/* The underline is its own layer so it can be drawn in after the letters. */
+.mail::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: rgba(255, 184, 119, .4);
+  transform-origin: 0 50%;
+  transition: background-color .2s;
+}
+.mail:hover::after { background-color: var(--accent); }
+
+/* The email escapes. Light leaving the edge of a black hole arrives late,
+   stretched and shifted to red. main.js splits the address into letters,
+   each with a delay (--d) that starts long and shortens, as if time ran
+   slowly down here; each letter climbs out red and stretched, then settles
+   in the accent colour. Only with motion on. */
+.js.motion .mail.split .ch { display: inline-block; opacity: 0; transform-origin: 50% 100%; }
+.js.motion .mail.split::after { transform: scaleX(0); }
+.js.motion .mail.out .ch { animation: climb 1.3s cubic-bezier(.25, .1, .2, 1) var(--d, 0s) both; }
+.js.motion .mail.out::after { transition: transform 1s cubic-bezier(.2, .7, .2, 1) var(--line, 1.6s), background-color .2s; transform: none; }
+@keyframes climb {
+  0% { opacity: 0; color: #4a0900; transform: translateY(.55em) scaleY(1.9); filter: blur(5px); text-shadow: 0 0 .6em rgba(255, 60, 20, .9); }
+  30% { opacity: 1; color: #a3240b; }
+  65% { color: #ec6a2e; transform: translateY(.05em) scaleY(1.06); filter: blur(.5px); }
+  100% { opacity: 1; color: var(--accent); transform: none; filter: none; text-shadow: 0 0 0 rgba(255, 60, 20, 0); }
+}
+
+/* Crossing the horizon: the numbers in the header stop at their limits
+   (time 0, escape c, Hawking without end) and turn the accent colour. */
+.crossed .readout b { color: var(--accent); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .links a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: .2em; transition: color .2s, border-color .2s; }
 .links a:hover { color: var(--fg); border-color: var(--fg); }
-.links { margin-top: 2rem !important; list-style: none; padding: 0; display: flex; gap: 1.5rem; font: .8rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.links { margin-top: 2rem !important; list-style: none; padding: 0; display: flex; gap: 1.5rem; font: .8rem var(--mono); letter-spacing: .06em; }
 
 /* Footer: the legal identity, always plain and readable. */
 .legal {
@@ -228,7 +273,7 @@ main, .legal { position: relative; z-index: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chip, .mail { transition: none; }
+  .chip, .mail::after { transition: none; }
 }
 
 @media print {
@@ -274,8 +319,7 @@ button.readout:hover b, button.readout[aria-expanded="true"] b { color: var(--ac
 }
 .legend dl { margin: 0; display: grid; gap: .8rem; }
 .legend dl > div { display: grid; grid-template-columns: 5rem 1fr; gap: .8rem; }
-.legend dt { font: .72rem/2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-.legend dt.lc { text-transform: none; }
+.legend dt { font: .72rem/2 var(--mono); letter-spacing: .06em; color: var(--accent); }
 .legend dd { margin: 0; color: var(--fg); }
 
 .readout sup { font-size: .7em; }

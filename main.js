@@ -24,7 +24,7 @@
     motion: 'Movimento',
     on: 'ligado',
     off: 'desligado',
-    eyebrow: 'yDkay · Caio Consoli · Cascavel, Brasil',
+    eyebrow: 'Caio Consoli, Cascavel, Brasil',
     h1: 'Nada escapa.',
     lede: 'A luz não escapa de um buraco negro. Eu queria que os bugs tivessem o mesmo problema.',
     cue: 'Role para cair',
@@ -129,6 +129,44 @@
       if (r.top < window.innerHeight * 1.1) el.classList.add('in');
       else io.observe(el);
     });
+  }
+
+  /* ---------- The email escapes (the letters' animation is in styles.css) ---------- */
+
+  var mail = document.querySelector('.mail');
+  if (mail && mail.textContent) {
+    var address = mail.textContent;
+    var n = address.length;
+    // Seconds from the first letter to the last. Each letter waits in
+    // proportion to the square root of its position, so the gaps start long
+    // and shorten: the first letters crawl out, the rest follow quickly.
+    var SPREAD = 1.2;
+    var letters = document.createElement('span');
+    letters.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < n; i++) {
+      var ch = document.createElement('span');
+      ch.className = 'ch';
+      ch.textContent = address.charAt(i);
+      ch.style.setProperty('--d', (SPREAD * Math.sqrt(i / Math.max(1, n - 1))).toFixed(3) + 's');
+      letters.appendChild(ch);
+    }
+    mail.setAttribute('aria-label', address); // screen readers get the address whole
+    mail.textContent = '';
+    mail.appendChild(letters);
+    mail.style.setProperty('--line', (SPREAD + 0.6).toFixed(2) + 's');
+    mail.classList.add('split');
+    // Once the last letter lands, the address goes back to plain text, so
+    // the letters keep the font's spacing between them.
+    letters.lastChild.addEventListener('animationend', function () {
+      letters.textContent = address;
+    });
+    // Starts once the whole address is on screen, clear of the bottom edge.
+    var escapeIo = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+      if (!entries.some(function (en) { return en.isIntersecting; })) return;
+      mail.classList.add('out');
+      escapeIo.disconnect();
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 1 }) : null;
+    if (escapeIo) escapeIo.observe(mail); else mail.classList.add('out');
   }
 
   /* ---------- The fall: scroll position becomes distance to the horizon ---------- */
@@ -264,19 +302,26 @@
   }
 
   var scrimEl = document.querySelector('.scrim');
-  var lastP = -1, lastScrim = '';
+  var lastP = -1, lastScrim = '', crossed = false;
 
   // drawSky: false when only the overlay and readout need updating.
   function paint(now, drawSky) {
     var s = state(now);
     var past = s.p >= 1;
+    var wasPast = lastP >= 1;
     // Past the horizon the screen is black: nothing to update twice.
-    if (past && lastP >= 1 && motion) return;
+    if (past && wasPast && motion) return;
     lastP = s.p;
+    // On the horizon the numbers reach their limits; styles.css marks it.
+    var cross = past && motion;
+    if (cross !== crossed) { crossed = cross; root.classList.toggle('crossed', cross); }
     var sc = s.scrim.toFixed(3);
     if (sc !== lastScrim) { scrimEl.style.setProperty('--scrim', sc); lastScrim = sc; }
     updateReadout(s.dist);
-    if (bh && drawSky && !past) {
+    // The first frame past the horizon is still drawn (it is black), so a
+    // jump straight to the end, with the End key or a fast fling, does not
+    // leave an earlier view of the hole on screen.
+    if (bh && drawSky && (!past || !wasPast)) {
       try {
         bh.draw(s);
       } catch (e) {

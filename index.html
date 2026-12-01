@@ -16,7 +16,7 @@
 <meta property="og:title" content="yDkay · Nothing escapes">
 <meta property="og:description" content="yDkay is the company. Caio Consoli is what is inside. The work: finding where things break.">
 <meta property="og:site_name" content="yDkay">
-<link rel="stylesheet" href="/styles.css?v=32">
+<link rel="stylesheet" href="/styles.css?v=40">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -63,7 +63,7 @@
     </button>
     <div class="legend" id="legend" tabindex="0" hidden>
       <dl>
-        <div><dt class="lc">r</dt><dd data-i18n="lg-r">Distance from the centre, in Schwarzschild radii. One radius, rₛ = 2GM/c², is the event horizon: the edge nothing returns from. For a hole with the mass of Sagittarius A*, at the centre of our galaxy, that is about 12.7 million km.</dd><dd class="start" data-i18n="lg-r0">The page opens at 34 radii: about 430 million km out, nearly three times the distance from the Earth to the Sun.</dd></div>
+        <div><dt>r</dt><dd data-i18n="lg-r">Distance from the centre, in Schwarzschild radii. One radius, rₛ = 2GM/c², is the event horizon: the edge nothing returns from. For a hole with the mass of Sagittarius A*, at the centre of our galaxy, that is about 12.7 million km.</dd><dd class="start" data-i18n="lg-r0">The page opens at 34 radii: about 430 million km out, nearly three times the distance from the Earth to the Sun.</dd></div>
         <div><dt data-i18n="clock2">time</dt><dd data-i18n="lg-t">How fast a clock held here ticks, compared with one far away: √(1 − rₛ/r). At the horizon it stops.</dd><dd class="start" data-i18n="lg-t0">It opens at 0.985: a clock here falls about 21 minutes behind every day.</dd></div>
         <div><dt data-i18n="escape2">escape</dt><dd data-i18n="lg-v">The speed needed to get away from here, as a share of the speed of light: √(rₛ/r). At the horizon it is exactly c. That is why nothing escapes.</dd><dd class="start" data-i18n="lg-v0">It opens at 0.171 c: about 51,000 km every second.</dd></div>
         <div><dt>Hawking</dt><dd data-i18n="lg-h">A black hole is not perfectly black: it glows at T = ħc³ / (8πGMk). With the mass of Sagittarius A*, that is 1.4 × 10⁻¹⁴ K seen from far away. Hold still closer to the horizon and you measure more, T / √(1 − rₛ/r), without limit. Left alone for about 10⁸⁷ years, the hole would shrink, heat up and end in a flash.</dd><dd class="start" data-i18n="lg-h0">It opens at 1.46 × 10⁻¹⁴ K: some two hundred trillion times colder than the 2.7 K of empty space.</dd></div>
@@ -81,26 +81,28 @@
 <main id="main">
 
   <section class="panel hero" id="top">
-    <p class="eyebrow reveal" data-i18n="eyebrow">yDkay · Caio Consoli · Cascavel, Brazil</p>
+    <!-- Each section's label is the distance the header reads while you are
+         in it (r, in Schwarzschild radii), so the page reads as one fall. -->
+    <p class="label reveal"><span>r = 34 r<sub>s</sub></span> <span data-i18n="eyebrow">Caio Consoli, Cascavel, Brazil</span></p>
     <h1 class="display reveal" data-i18n="h1">Nothing escapes.</h1>
     <p class="lede reveal" data-i18n="lede">Light can’t escape a black hole. I’d like bugs to have the same problem.</p>
     <p class="cue reveal" aria-hidden="true"><span data-i18n="cue">Scroll to fall in</span> <span class="arrow">↓</span></p>
   </section>
 
   <section class="panel" id="work" aria-labelledby="work-h">
-    <p class="label reveal"><span>01</span> <span data-i18n="l1">The work</span></p>
+    <p class="label reveal"><span>r = 28 r<sub>s</sub></span> <span data-i18n="l1">The work</span></p>
     <h2 class="title reveal" id="work-h" data-i18n="h2a">I look for the place where things break.</h2>
     <p class="body reveal" data-i18n="p2a">Every system has an edge it doesn’t know about. I go looking for it, patiently, before anyone else gets there. Some of that looking is done by hand. More and more of it is done by agents I teach to look the way I do.</p>
   </section>
 
   <section class="panel" id="who" aria-labelledby="who-h">
-    <p class="label reveal"><span>02</span> <span data-i18n="l2">Who</span></p>
+    <p class="label reveal"><span>r = 24 r<sub>s</sub></span> <span data-i18n="l2">Who</span></p>
     <h2 class="title reveal" id="who-h" data-i18n="h2b">Caio Consoli. Curious by profession.</h2>
     <p class="body reveal" data-i18n="p2b">A tester by trade and a builder by temperament, working from Cascavel, in the south of Brazil, with people anywhere.</p>
   </section>
 
   <section class="panel" id="orbit" aria-labelledby="orbit-h">
-    <p class="label reveal"><span>03</span> <span data-i18n="l3">In orbit</span></p>
+    <p class="label reveal"><span>r = 20 r<sub>s</sub></span> <span data-i18n="l3">In orbit</span></p>
     <h2 class="title reveal" id="orbit-h" data-i18n="h2c">Some things are still out of sight.</h2>
     <ul class="orbit reveal">
       <!-- PRODUCT SLOT. To publish a product, replace this item:
@@ -114,7 +116,7 @@
   </section>
 
   <section class="panel" id="question" aria-labelledby="q-h">
-    <p class="label reveal"><span>04</span> <span data-i18n="l4">The question</span></p>
+    <p class="label reveal"><span>r = 17 r<sub>s</sub></span> <span data-i18n="l4">The question</span></p>
     <h2 class="title reveal" id="q-h" data-i18n="h2d">What happens past the event horizon?</h2>
     <p class="body reveal" data-i18n="p2d">It’s the question I’d most like answered. Nothing that crosses it has ever come back to tell. Until something does, I keep to smaller mysteries: why things break, and where.</p>
   </section>
@@ -122,7 +124,9 @@
   <section class="panel horizon" id="contact" aria-labelledby="c-h">
     <p class="label reveal"><span>r = 1 r<sub>s</sub></span> <span data-i18n="l5">Event horizon</span></p>
     <h2 class="title reveal" id="c-h" data-i18n="h2e">Light doesn’t come back from here. Email does.</h2>
-    <p class="reveal"><a class="mail" href="mailto:caio.consoli@gmail.com">caio.consoli@gmail.com</a></p>
+    <!-- The one thing that comes back out: main.js splits the address into
+         letters that climb out of the well (see "The email escapes"). -->
+    <p class="escape"><a class="mail" href="mailto:caio.consoli@gmail.com">caio.consoli@gmail.com</a></p>
     <!-- LINKS SLOT. Add more profiles as <li> items, for example GitHub. -->
     <ul class="links reveal">
       <li><a href="https://www.linkedin.com/in/caio-consoli/" rel="me noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only" data-i18n="newtab">(opens in a new tab)</span></a></li>
@@ -144,6 +148,6 @@
 </footer>
 
 <script src="/blackhole.js?v=32" defer></script>
-<script src="/main.js?v=32" defer></script>
+<script src="/main.js?v=40" defer></script>
 </body>
 </html>

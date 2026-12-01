@@ -36,6 +36,10 @@ http://localhost:8090/404.html to see it.
 - **Text:** every translated element has a `data-i18n` key; the English is the
   element's text in `index.html`, the Portuguese is the same key in `main.js`.
 - **Email:** appears in `index.html` (contact section, footer and the JSON-LD block).
+- **Section labels:** each section opens with the distance the header reads
+  while you are in it (r = 34, 28, 24, 20, 17 and 1 rₛ), measured on phone and
+  desktop sizes. If you add, remove or lengthen a section, the readings shift:
+  scroll to the new section and copy the `r` the header shows.
 
 ## Motion and accessibility
 
@@ -43,6 +47,12 @@ http://localhost:8090/404.html to see it.
   hole is a still frame and nothing moves on scroll. The **Motion** button in the
   header overrides it and remembers the choice in the browser.
 - Without WebGL, a CSS black hole is shown. Without JavaScript, all text is still there.
+- The ending: on the horizon the header's numbers reach their limits and turn
+  amber, and the email climbs out letter by letter, red and stretched at first,
+  then settling in amber. With motion off it is simply there. Screen readers
+  read the address whole (the link has an `aria-label`).
+- Text that scrolls under the header is blurred and darkened over the text
+  column, so it fades out instead of running into the logo and the numbers.
 
 ## Publish on GitHub Pages
 
