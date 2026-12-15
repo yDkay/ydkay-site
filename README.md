@@ -29,10 +29,10 @@ http://localhost:8090/404.html to see it.
 
 ## Edit the content
 
-- **A product:** in `index.html`, find `PRODUCT SLOT` and replace the
-  "First product" item. Add the Portuguese line to the `PT` object in `main.js`
+- **A product:** in `index.html`, find `PRODUCT SLOT`, copy the Flawless item
+  and turn the "Next" item into the new product. Add the Portuguese line to the `PT` object in `main.js`
   if the item has a `data-i18n` key.
-- **Links (GitHub, LinkedIn):** find `LINKS SLOT` in `index.html` and uncomment it.
+- **Links (LinkedIn, GitHub):** find `LINKS SLOT` in `index.html` and add an `<li>`.
 - **Text:** every translated element has a `data-i18n` key; the English is the
   element's text in `index.html`, the Portuguese is the same key in `main.js`.
 - **Email:** appears in `index.html` (contact section, footer and the JSON-LD block).
